@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lokal Satranç Oyunu</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>♟️ Lokal Satranç</h1>
+        <p>2 oyuncu aynı cihazdan sırayla oynayabilir.</p>
+      </header>
+
+      <section class="controls">
+        <div id="status">Sıra: Beyaz</div>
+        <button id="resetBtn" type="button">Oyunu Sıfırla</button>
+      </section>
+
+      <section class="layout">
+        <div id="board" class="board" aria-label="Satranç tahtası"></div>
+        <aside class="info-panel">
+          <h2>Kurallar</h2>
+          <ul>
+            <li>Taş seçip hedef kareye tıklayın.</li>
+            <li>Hamle geçerli değilse taş yerinde kalır.</li>
+            <li>Şah tehdit altındaysa uyarı alırsınız.</li>
+            <li>Piyon son sıraya ulaşınca otomatik vezir olur.</li>
+          </ul>
+          <h2>Hamle Geçmişi</h2>
+          <ol id="moveList"></ol>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

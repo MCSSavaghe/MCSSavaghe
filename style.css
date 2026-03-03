@@ -1,0 +1,145 @@
+:root {
+  --light: #f0d9b5;
+  --dark: #b58863;
+  --accent: #3a7bd5;
+  --bg: #101318;
+  --panel: #1b212b;
+  --text: #e8eef7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top, #1c2430, var(--bg));
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: min(1100px, 95vw);
+  padding: 1.5rem 0 2rem;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header p {
+  margin-top: 0.3rem;
+  opacity: 0.85;
+}
+
+.controls {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+#status {
+  font-weight: 700;
+}
+
+button {
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 560px) minmax(220px, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: min(92vw, 560px);
+  aspect-ratio: 1 / 1;
+  border: 8px solid #0e0e0e;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
+}
+
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.7rem, 4.4vw, 3rem);
+  user-select: none;
+  cursor: pointer;
+}
+
+.square.light {
+  background: var(--light);
+}
+
+.square.dark {
+  background: var(--dark);
+}
+
+.square.selected {
+  outline: 4px solid #ffd166;
+  outline-offset: -4px;
+}
+
+.square.legal {
+  position: relative;
+}
+
+.square.legal::after {
+  content: "";
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.35);
+}
+
+.info-panel {
+  background: var(--panel);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.info-panel h2 {
+  margin: 0.6rem 0;
+  font-size: 1.05rem;
+}
+
+.info-panel ul {
+  padding-left: 1.2rem;
+  margin-top: 0.25rem;
+}
+
+#moveList {
+  max-height: 300px;
+  overflow: auto;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .board {
+    width: min(95vw, 560px);
+  }
+}
